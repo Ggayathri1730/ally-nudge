@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ally · Nudge prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pg:#efe8e1;--tx:#2b2322;--mu:#6f6460;--chip:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#1d1918;--tx:#f2ebe7;--mu:#b5a8a3;--chip:#2c2523}}
+:root[data-theme="dark"]{--pg:#1d1918;--tx:#f2ebe7;--mu:#b5a8a3;--chip:#2c2523}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--tx);font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px 28px}
+h1{font-size:15px;font-weight:600;margin:0;color:var(--mu)}
+.ph{--bg:#fbf6f1;--card:#fff;--ink:#2b2322;--sub:#7a6e6a;--co:#e5604f;--pe:#fce3db;--gr:#2f7d5b;--gp:#e3f1ea;--line:#efe3dc;width:min(390px,100%);height:780px;background:var(--bg);color:var(--ink);border-radius:38px;border:7px solid #241d1c;position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.body{flex:1;overflow-y:auto;padding:46px 18px 20px}
+.body::-webkit-scrollbar{display:none}
+.ph h2{font-size:26px;margin:4px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:13.5px;line-height:1.45;margin:0}
+.card{background:var(--card);border-radius:22px;padding:14px;margin-top:12px;box-shadow:0 1px 0 var(--line),0 8px 20px -14px #b9786a}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-style:normal;flex:none;color:#7a2f24}
+.av.sm{width:34px;height:34px;font-size:13px}
+.grow{flex:1;min-width:0}
+.nm{font-weight:650;font-size:16px}
+.mut{color:var(--sub);font-size:12.5px;margin-top:2px}
+.btn{font:inherit;font-weight:650;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;background:var(--co);color:#fff;width:100%;margin-top:10px}
+.btn.g{background:var(--pe);color:#8a3427}
+.btn.t{background:none;color:var(--sub);font-weight:550}
+.btn:disabled{opacity:.4;cursor:default}
+.lnk{background:none;border:0;font:inherit;color:#b94836;font-weight:600;cursor:pointer;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;color:var(--ink);text-align:left}
+.chip.on{background:var(--pe);border-color:#f1b9ab}
+.tabs{display:flex;justify-content:space-around;padding:10px 6px 14px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--sub)}
+.tabs b{color:var(--co)}.tabs span{text-align:center;display:grid;gap:3px;justify-items:center;cursor:pointer}
+.tabs i{width:18px;height:18px;border-radius:6px;background:#e9dcd5}.tabs b i{background:var(--co)}
+.back{background:none;border:0;font:inherit;color:var(--sub);cursor:pointer;padding:0 0 8px;font-weight:550}
+.st{font-size:12.5px;display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--sub)}
+.dot{width:8px;height:8px;border-radius:50%;background:#d8c9c2}.dot.s{background:var(--gr)}
+.seen{background:linear-gradient(160deg,#f1f8f3,#fdeee8);border-radius:22px;padding:16px;margin-top:12px}
+.seen q{display:block;font-size:17px;font-weight:600;line-height:1.35;quotes:none}
+.seen .ok{color:var(--gr);font-weight:650;font-size:13px;margin-top:10px;display:block}
+.nq{font-size:15px;line-height:1.4;font-weight:550}
+.ta{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-size:15px;resize:none;height:84px;background:#fff;color:var(--ink);margin-top:10px}
+.ta:focus{outline:2px solid #f1b9ab;border-color:transparent}
+.cnt{font-size:12px;color:var(--sub);text-align:right;margin-top:3px}
+.two{display:flex;gap:8px}
+.scrim{position:absolute;inset:0;background:#2b232266;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);width:100%;border-radius:28px 28px 0 0;padding:10px 18px 22px;max-height:88%;overflow-y:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:38px;height:4px;border-radius:4px;background:#dccdc6;margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-top:9px;cursor:pointer;line-height:1.4}
+.opt.on{border-color:var(--co);background:#fff8f5}
+.opt small{display:block;color:var(--sub);font-size:12px;margin-bottom:3px}
+.sh{height:12px;border-radius:8px;margin-top:10px;background:linear-gradient(90deg,#f3e5de 25%,#fff 50%,#f3e5de 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.tg{width:46px;height:28px;border-radius:20px;background:#dccdc6;position:relative;border:0;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--gr)}.tg.on::after{left:21px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--gp);display:grid;place-items:center;margin:8px auto 10px;color:var(--gr);font-size:30px;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.toast{position:absolute;left:18px;right:18px;bottom:84px;background:#2b2322;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px}
+.art{height:150px;position:relative;margin:10px 0 4px}
+.art i{position:absolute;border-radius:50%}
+.pend{border:1.5px dashed #e8c5ba;background:transparent;box-shadow:none}
+.demo{width:min(390px,100%);display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.demo button{font:inherit;font-size:12.5px;background:var(--chip);color:var(--tx);border:1px solid #d9cbc3;border-radius:999px;padding:7px 11px;cursor:pointer}
+.demo label{font-size:12.5px;color:var(--mu);display:flex;gap:5px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<h1>Ally · Nudge page prototype (tap through it)</h1>
+<div class="ph" id="ph"></div>
+<div class="demo">
+ <button data-d="empty">Empty state</button><button data-d="filled">Filled state</button>
+ <button data-d="seen">Rohan sees latest nudge</button><button data-d="join">Invite accepted</button>
+ <label><input type="checkbox" id="off"> Simulate offline / AI failure</label>
+</div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SH=['Current phase','Next period date','Phase tips'],SHS=['phase','next period','tips'];
+const SUG=['A hot water bottle would land better than words.','Take one thing off the list today.','Keep tonight quiet and early.'];
+const COL=['#f6c1b4','#f4d6a8','#c9e2d2','#d8cdf0'];
+const lc=t=>t[0].toLowerCase()+t.slice(1);
+const TN={Gentler:['Softer and more indirect',t=>'If it feels easy: '+lc(t)],Warmer:['A little more care',t=>t+' Thinking of you.'],Playful:['Light, with a wink',t=>t+' ✨ No pressure, just a wink.'],Brief:['Short and simple',t=>t.split(/[.,;:]/)[0].trim()+'.']};
+const seed=()=>[
+ {n:'Rohan',r:'Partner',sees:[1,1,1],h:[{t:SUG[2],w:'Yesterday · 8:10 pm',st:'seen',sw:'Yesterday · 9:40 pm'},{t:SUG[1],w:'Mon · 7:30 am',st:'seen',sw:'Mon · 7:52 am'},{t:SUG[0],w:'Sat · 6:15 pm',st:'seen',sw:'Sat · 6:20 pm'}]},
+ {n:'Maya',r:'Friend',sees:[1,0,0],h:[{t:SUG[1],w:'Sun · 5:00 pm',st:'deliv'}]},
+ {n:'Mum',r:'Parent',sees:[1,1,0],h:[]}];
+let P=seed(),S={scr:'land',pi:0,sheet:null,text:'',snd:'idle',rw:{},orig:'',tmp:[],add:{rel:'Partner',name:'',step:0},toast:''};
+const seesTxt=p=>{const a=SHS.filter((_,i)=>p.sees[i]);return a.length?a.join(', '):'nothing yet'};
+const av=(p,c)=>`<i class="av ${c||''}" style="background:${COL[p.n.length%4]}">${p.n[0]}</i>`;
+const hint=p=>p.pend?'Waiting to join':!p.h.length?'No nudges yet':p.h[0].st=='seen'?'Last nudge seen · '+p.h[0].w.split(' · ')[0]:'Last nudge delivered · '+p.h[0].w.split(' · ')[0];
+
+function land(){
+ const c=P.filter(p=>!p.pend).length;
+ if(!P.length)return `<div class="body"><h2>Nudge</h2>
+ <div class="art"><i style="width:120px;height:120px;background:#fcd5ca;left:50px;top:10px"></i><i style="width:90px;height:90px;background:#d4e8dc;left:150px;top:44px"></i><i style="width:44px;height:44px;background:#e5604f;left:128px;top:30px;opacity:.9"></i></div>
+ <h2 style="font-size:23px">Let someone close know what helps, gently</h2>
+ <p class="sub">Connect a partner, friend or family member. Send a short nudge when you need a little care, without having to explain.</p>
+ <div class="card" style="display:grid;gap:8px"><div class="sub">🔒 Your symptoms, moods and notes are never shown to anyone.</div><div class="sub">You choose what each person can see, and can change it any time.</div></div>
+ <button class="btn" data-a="sheet" data-v="add">Add someone</button><button class="btn t" data-a="sheet" data-v="how">How Nudge works</button></div>`;
+ return `<div class="body"><h2>Nudge</h2>
+ <p class="sub">${c?c+(c>1?' people can':' person can')+' see part of your cycle.':'Nobody can see anything yet.'}</p>
+ ${P.map((p,i)=>p.pend?`<div class="card pend"><div class="row">${av(p)}<div class="grow"><div class="nm">${E(p.n)}</div><div class="mut">${p.r} · Waiting to join</div></div></div><div class="two"><button class="btn g" data-a="resend" data-v="${i}">Resend invite</button><button class="btn t" data-a="cancel" data-v="${i}">Cancel</button></div></div>`
+ :`<div class="card"><button class="row" data-a="open" data-v="${i}">${av(p)}<div class="grow"><div class="nm">${E(p.n)} <span class="mut" style="font-weight:500">· ${p.r}</span></div><div class="mut">Sees ${seesTxt(p)}</div><div class="st"><span class="dot ${p.h[0]&&p.h[0].st=='seen'?'s':''}"></span>${hint(p)}</div></div><span class="mut">›</span></button></div>`).join('')}
+ <button class="btn g" data-a="sheet" data-v="add">+ Add someone</button><button class="btn t" data-a="sheet" data-v="how">How Nudge works</button></div>`;
+}
+function person(){
+ const p=P[S.pi],h=p.h,l=h[0],n=h.filter(x=>x.st=='seen').length;
+ const latest=!l?`<div class="card" style="text-align:center;padding:22px"><div class="nm" style="font-size:15px">Nothing sent to ${p.n} yet</div><p class="sub" style="margin-top:6px">A nudge is a small, kind hint. Start with a suggestion below, or use your own words.</p></div>`
+ :l.st=='seen'?`<div class="seen"><span class="mut">Your latest nudge · ${l.w}</span><q style="margin-top:6px">${E(l.t)}</q><span class="ok">✓ ${p.n} saw this · ${l.sw}. It landed.</span></div>`
+ :`<div class="card"><span class="mut">Your latest nudge · ${l.w}</span><div class="nq" style="margin-top:6px">${E(l.t)}</div><div class="st"><span class="dot"></span>Delivered · not seen yet</div></div>`;
+ return `<div class="body"><button class="back" data-a="go">‹ Nudge</button>
+ <div class="row" style="cursor:default">${av(p)}<div class="grow"><h2 style="margin:0;font-size:24px">${E(p.n)}</h2><div class="mut">${p.r}</div></div></div>
+ <button class="card row" style="margin-top:12px;padding:12px 14px;width:100%" data-a="sheet" data-v="sees"><div class="grow"><div class="nm" style="font-size:14px">${p.n} can see</div><div class="mut">${seesTxt(p)} · symptoms, moods and notes stay private</div></div><span class="lnk">Edit</span></button>
+ ${latest}
+ ${n>1?`<p class="sub" style="margin:10px 4px 0">${p.n} has been seeing your recent nudges. Your care is landing.</p>`:''}
+ <div class="card"><div class="nm" style="font-size:15px">New nudge</div>
+ <div class="chips">${SUG.map((s,i)=>`<button class="chip" data-a="sug" data-v="${i}">${s}</button>`).join('')}</div>
+ <textarea class="ta" id="ta" maxlength="200" placeholder="Or write your own, gently…">${E(S.text)}</textarea><div class="cnt" id="cnt">${S.text.length}/200</div>
+ <div class="two"><button class="btn g" id="rw" data-a="sheet" data-v="tone" ${S.text?'':'disabled'}>Reword</button><button class="btn" id="pv" data-a="sheet" data-v="prev" ${S.text?'':'disabled'}>Preview</button></div>
+ ${S.text&&S.snd=='fail'?'<p class="sub" style="margin-top:8px">Draft kept. Nothing was sent.</p>':''}</div>
+ ${h.length>1?`<div class="nm" style="margin:18px 4px 0;font-size:15px">Earlier</div>`+h.slice(1).map(x=>`<div class="card" style="padding:12px 14px"><div class="nq" style="font-weight:500">${E(x.t)}</div><div class="st"><span class="dot ${x.st=='seen'?'s':''}"></span>${x.w} · ${x.st=='seen'?'Seen':'Delivered'}</div></div>`).join(''):''}</div>`;
+}
+function other(){const s=S.scr;let h='';
+if(s=='Home')h=`<div class="mut">Friday, 20 November</div><h2>Menstrual</h2><div style="display:grid;place-items:center;margin:14px 0"><div style="width:200px;height:200px;border-radius:50%;background:conic-gradient(var(--co) 0 40%,#f6d6cd 0);display:grid;place-items:center"><div style="width:164px;height:164px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center"><div><div class="mut">Period · day 2</div><div style="font-size:56px;font-weight:700;line-height:1">2</div><div class="mut">of 5</div></div></div></div></div><p class="sub" style="text-align:center">Next period expected around 17 December</p><div class="chips" style="justify-content:center"><span class="chip">+ Symptoms</span><span class="chip">+ Mood</span></div><div class="card row" style="cursor:default"><i class="av sm" style="background:#e5604f"></i><div class="grow"><div class="nm" style="font-size:14px">Ask Ally</div><div class="mut">Cramps, PCOS, anything at all</div></div></div>`;
+if(s=='Insights')h=`<h2>Insights</h2><div class="card"><div class="mut">Current phase</div><div class="nm" style="font-size:20px">Follicular phase</div><div class="mut">Day 9 of 28</div><div style="display:flex;height:8px;border-radius:8px;overflow:hidden;margin-top:12px"><i style="flex:5;background:#e5604f"></i><i style="flex:9;background:#f4b9a8"></i><i style="flex:3;background:#3e8e6b"></i><i style="flex:11;background:#d9524a"></i></div><div class="mut" style="margin-top:6px">Your average phase lengths</div></div><div class="two"><div class="card grow"><div class="mut">Average cycle length</div><div class="nm" style="font-size:24px">28 days</div></div><div class="card grow"><div class="mut">Cycle regularity</div><div class="nm" style="font-size:15px">A little different each time</div></div></div><div class="card"><div class="nm" style="font-size:14px">Cycle history</div><div style="display:flex;align-items:flex-end;gap:12px;height:90px;margin-top:10px">${[26,28,30,27].map(x=>`<i style="flex:1;height:${x*3}px;background:#f6d6cd;border-radius:8px 8px 0 0"></i>`).join('')}</div></div>`;
+if(s=='Learn')h=`<h2>Learn</h2><div class="card row" style="cursor:default"><i class="av sm" style="background:#e5604f"></i><div class="grow nm" style="font-size:14px">Ask Ally<div class="mut" style="font-weight:400">Cramps, PCOS, anything</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">${[['Your cycle','6 min'],['Pain and relief','5 min'],['First period','4 min'],['Fertility','5 min'],['Myths, checked','4 min'],['Body and mind','6 min']].map((t,i)=>`<div class="card" style="margin:0;padding:10px"><div style="height:80px;border-radius:14px;background:${COL[i%4]}"></div><div class="nm" style="font-size:13px;margin-top:8px">${t[0]}</div><div class="mut">${t[1]} · videos</div></div>`).join('')}</div>`;
+return `<div class="body"><div class="mut" style="margin-bottom:6px">Reference screen · outside this task</div>${h}</div>`}
+const tabs=()=>{const T=['Home','Insights','Nudge','Learn'],a=T.includes(S.scr)?S.scr:'Nudge';return `<div class="tabs">${T.map(t=>a==t?`<b><span data-a="tab" data-v="${t}"><i></i>${t}</span></b>`:`<span data-a="tab" data-v="${t}"><i></i>${t}</span>`).join('')}</div>`};
+function sheet(){
+ const p=P[S.pi]||{n:'',sees:[]},x=S.sheet;if(!x)return '';let h='';
+ const done=`<button class="btn t" data-a="close">Not now</button>`;
+ if(x=='how')h=`<h3>How Nudge works</h3><p class="sub">Nudge is a quiet way to let someone you trust know what would help.</p><div class="card"><b>1. Connect</b><p class="sub">Invite a person you trust.</p><b>2. Choose what they see</b><p class="sub">Item by item. Symptoms, moods and notes are never shared.</p><b>3. Send a short nudge</b><p class="sub">Gentle and indirect. One-way, never a chat.</p></div><button class="btn" data-a="close">Got it</button>`;
+ if(x=='add'){const a=S.add;h=a.step==0?`<h3>Add someone</h3><p class="sub">Who would you like to connect with?</p><div class="chips">${['Partner','Friend','Parent','Sibling'].map(r=>`<button class="chip ${a.rel==r?'on':''}" data-a="rel" data-v="${r}">${r}</button>`).join('')}</div><input class="ta" id="nm" style="height:46px" placeholder="Their name" value="${E(a.name)}"><button class="btn" data-a="mk">Create invite</button>${done}`
+ :`<h3>Invite ready</h3><p class="sub">${E(a.name||'Priya')} will see only what you choose after joining. Nothing is shared until then.</p><div class="card" style="font-weight:600">ally.app/invite/x7k2</div><button class="btn" data-a="share">Share invite</button>${done}`}
+ if(x=='sees'){const t=S.tmp;h=`<h3>What ${p.n} can see</h3><p class="sub">Switch items on or off. You can change this any time.</p>${SH.map((s,i)=>`<div class="card row" style="padding:12px 14px;cursor:default"><div class="grow nm" style="font-size:14px">${s}</div><button class="tg ${t[i]?'on':''}" data-a="tg" data-v="${i}" aria-label="${s}"></button></div>`).join('')}
+ <div class="card row" style="padding:12px 14px;cursor:default;background:#f6ece6;box-shadow:none"><div class="grow"><div class="nm" style="font-size:14px">🔒 Symptoms, moods and notes</div><div class="mut">Always private. Never shown.</div></div></div>
+ <p class="sub" style="margin:12px 2px 0"><b>${p.n} will see:</b> ${SHS.filter((_,i)=>t[i]).join(', ')||'nothing'}.</p><button class="btn" data-a="savesees">Save changes</button>${done.replace('Not now','Cancel')}`}
+ if(x=='tone'){const r=S.rw;
+  if(r.st=='pick')h=`<h3>Reword in a tone</h3><p class="sub">Ally suggests. Nothing changes until you choose.</p><div class="card" style="margin-top:10px"><span class="mut">Your words</span><div class="nq">${E(S.orig)}</div></div>${Object.keys(TN).map(k=>`<button class="opt" data-a="tone" data-v="${k}"><b>${k}</b><br><span class="mut">${TN[k][0]}</span></button>`).join('')}${done.replace('Not now','Keep my words')}`;
+  if(r.st=='load')h=`<h3>Finding ${r.tone.toLowerCase()} words…</h3><p class="sub">Your own words are safe.</p><div class="sh"></div><div class="sh" style="width:70%"></div><button class="btn t" data-a="sheet" data-v="tone">Cancel</button>`;
+  if(r.st=='fail')h=`<h3>Couldn’t reword just now</h3><p class="sub">Your own words are untouched. You can try again or send as written.</p><button class="btn" data-a="tone" data-v="${r.tone}">Try again</button>${done.replace('Not now','Keep my words')}`;
+  if(r.st=='cmp')h=`<h3>${r.tone} version</h3><p class="sub">Choose the one that feels like you.</p><button class="opt ${r.pick==0?'on':''}" data-a="pickopt" data-v="0"><small>Yours</small>${E(S.orig)}</button><button class="opt ${r.pick==1?'on':''}" data-a="pickopt" data-v="1"><small>${r.tone}</small>${E(r.opts)}</button><button class="btn" data-a="use">Use this one</button><div class="two"><button class="btn t" data-a="sheet" data-v="tone">Try another tone</button><button class="btn t" data-a="close">Keep mine</button></div>`}
+ if(x=='prev'){const s=S.snd;
+  if(s=='sent')h=`<div class="tick">✓</div><h3 style="text-align:center">Sent to ${p.n}</h3><p class="sub" style="text-align:center">That’s all you need to do. You’ll see here when ${p.n} has seen it.</p><button class="btn" data-a="close">Done</button>`;
+  else if(s=='sending')h=`<h3>Sending to ${p.n}…</h3><div class="sh"></div>`;
+  else if(s=='fail')h=`<h3>Couldn’t send</h3><p class="sub">You seem to be offline. Your draft is kept, so nothing is lost.</p><button class="btn" data-a="send">Try again</button>${done.replace('Not now','Close')}`;
+  else h=`<h3>${p.n} will receive</h3><div class="seen" style="margin-top:10px"><q>${E(S.text)}</q></div><p class="sub" style="margin-top:10px">One-way and quiet. ${p.n} sees only what you’ve shared: ${seesTxt(p)}.</p><button class="btn" data-a="send">Send nudge</button><div class="two"><button class="btn t" data-a="close">Edit</button><button class="btn t" data-a="close">Keep as draft</button></div>`}
+ return `<div class="scrim" data-a="scrim"><div class="sheet"><div class="grab"></div>${h}</div></div>`;
+}
+function render(){const b=$('.body'),y=b?b.scrollTop:0;$('#ph').innerHTML=(S.scr=='land'?land():S.scr=='person'?person():other())+tabs()+sheet()+(S.toast?`<div class="toast">${E(S.toast)}</div>`:'');const n=$('.body');if(n)n.scrollTop=y}
+let tt;const toast=m=>{S.toast=m;clearTimeout(tt);tt=setTimeout(()=>{S.toast='';render()},2600)};
+const fail=()=>$('#off').checked;
+const A={
+ go(){S.scr='land'},tab(v){S.sheet=null;S.scr=v=='Nudge'?'land':v},open(v){S.scr='person';S.pi=+v;S.text='';S.snd='idle'},
+ sheet(v){S.sheet=v;if(v=='tone'){S.rw={st:'pick'};S.orig=S.orig&&S.sheet=='tone'&&S.rw.keep?S.orig:S.text}
+  if(v=='sees')S.tmp=[...P[S.pi].sees];if(v=='add')S.add={rel:'Partner',name:'',step:0};if(v=='prev')S.snd='idle'},
+ close(){S.sheet=null;if(S.snd!='fail')S.snd='idle'},scrim(){},
+ sug(v){S.text=SUG[+v]},
+ tone(v){S.rw={st:'load',tone:v};setTimeout(()=>{if(S.sheet!='tone'||S.rw.st!='load'||S.rw.tone!=v)return;if(fail())S.rw.st='fail';else{S.rw.opts=TN[v][1](S.orig).slice(0,200);S.rw.st='cmp';S.rw.pick=1}render()},1400)},
+ pickopt(v){S.rw.pick=+v},use(){S.text=S.rw.pick?S.rw.opts:S.orig;S.sheet=null},
+ send(){S.snd='sending';setTimeout(()=>{if(fail())S.snd='fail';else{P[S.pi].h.unshift({t:S.text,w:'Just now',st:'deliv'});S.snd='sent';S.text=''}render()},1100)},
+ tg(v){S.tmp[+v]=S.tmp[+v]?0:1},savesees(){P[S.pi].sees=S.tmp;S.sheet=null;toast('Saved. '+P[S.pi].n+' now sees '+seesTxt(P[S.pi])+'.')},
+ rel(v){S.add.rel=v},mk(){S.add.name=($('#nm').value||'').trim();S.add.step=1},
+ share(){const a=S.add;P.push({n:a.name||'Priya',r:a.rel,pend:true,sees:[1,0,0],h:[]});S.sheet=null;toast('Invite shared. We’ll show here when '+(a.name||'Priya')+' joins.')},
+ resend(){toast('Invite sent again.')},cancel(v){P.splice(+v,1);toast('Invite cancelled.')}
+};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]');
+ if(d){const k=d.dataset.d;S.sheet=null;S.snd='idle';S.scr='land';
+  if(k=='empty')P=[];if(k=='filled')P=seed();
+  if(k=='seen'){if(!P.length)P=seed();const h=P[0].h;if(h[0].st!='seen'){h[0].st='seen';h[0].sw='Just now'}S.scr='person';S.pi=0;S.text=''}
+  if(k=='join'){const q=P.find(p=>p.pend);if(q)q.pend=false;else toast('Add someone first, then accept the invite.')}
+  return render()}
+ const a=e.target.closest('[data-a]');if(!a)return;
+ if(a.dataset.a=='scrim'&&e.target!==a)return;
+ if(a.dataset.a=='scrim'){A.close()}else A[a.dataset.a](a.dataset.v);render()});
+document.addEventListener('input',e=>{if(e.target.id=='ta'){S.text=e.target.value;$('#cnt').textContent=S.text.length+'/200';$('#rw').disabled=$('#pv').disabled=!S.text}});
+render();
+</script>
+</body></html>
